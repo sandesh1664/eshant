@@ -16,7 +16,7 @@ export function ScrollProgress() {
       />
       <div
         aria-hidden
-        className="pointer-events-none fixed bottom-6 right-[var(--gutter)] z-[100] hidden items-center gap-3 text-bone mix-blend-difference md:flex"
+        className="pointer-events-none fixed bottom-6 left-[calc(var(--gutter)*0.28)] z-[100] hidden flex-col-reverse items-center gap-3 text-bone mix-blend-difference md:flex"
       >
         <span className="meta tabular-nums">
           <motion.span>{pct}</motion.span>

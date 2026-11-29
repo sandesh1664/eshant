@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { useIntro } from "@/components/providers/Intro";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
-import { navItems, site, whatsapp, whatsappLink } from "@/lib/content";
+import { SocialIcons } from "@/components/ui/Social";
+import { navItems, site, whatsappLink } from "@/lib/content";
+import { externalLinkProps, whatsappContact } from "@/lib/social";
 
 export function Nav() {
   const { ready } = useIntro();
@@ -83,7 +85,7 @@ export function Nav() {
           </a>
 
           <nav aria-label="Primary" className="pointer-events-auto hidden lg:block">
-            <ul className="flex items-center gap-8 xl:gap-10">
+            <ul className="flex items-center gap-6 xl:gap-10">
               {navItems.map((item) => {
                 const isActive = active === item.href.slice(1);
                 return (
@@ -107,6 +109,8 @@ export function Nav() {
           </nav>
 
           <div className="pointer-events-auto flex items-center gap-5">
+            <SocialIcons variant="nav" className="hidden lg:flex" label="Social profiles" />
+            <span aria-hidden className="hidden h-4 w-px bg-current opacity-30 lg:block" />
             <a
               href={whatsappLink("Hello Arun, I would like to book you.")}
               target="_blank"
@@ -166,24 +170,25 @@ export function Nav() {
                 </ul>
               </nav>
               <motion.div
-                className="flex flex-col gap-3 pt-8 sm:flex-row sm:items-end sm:justify-between"
+                className="flex flex-col gap-5 pt-8"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7 }}
               >
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <SocialIcons variant="menu" label="Social profiles" />
+                  <a
+                    href={whatsappContact.url}
+                    {...externalLinkProps}
+                    aria-label={whatsappContact.ariaLabel}
+                    className="meta inline-flex min-h-11 items-center gap-2 self-start text-champagne sm:self-auto"
+                  >
+                    {whatsappContact.cta} <ArrowUpRight size={12} strokeWidth={1.5} aria-hidden />
+                  </a>
+                </div>
                 <p className="meta text-ash">
-                  {site.location} · {site.country}
-                  <br />
-                  {site.brand}
+                  {site.location} · {site.country} — {site.brand}
                 </p>
-                <a
-                  href={whatsappLink("Hello Arun, I would like to get in touch.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="meta inline-flex items-center gap-2 text-champagne"
-                >
-                  WhatsApp {whatsapp.display} <ArrowUpRight size={12} strokeWidth={1.5} aria-hidden />
-                </a>
               </motion.div>
             </div>
           </motion.div>

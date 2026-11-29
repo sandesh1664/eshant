@@ -1,4 +1,5 @@
 import { Cursor } from "@/components/chrome/Cursor";
+import { FloatingWhatsApp } from "@/components/chrome/FloatingWhatsApp";
 import { Nav } from "@/components/chrome/Nav";
 import { Preloader } from "@/components/chrome/Preloader";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
@@ -17,6 +18,7 @@ import { NextIssue } from "@/components/sections/NextIssue";
 import { Profile } from "@/components/sections/Profile";
 import { Proof } from "@/components/sections/Proof";
 import { Showreel } from "@/components/sections/Showreel";
+import { socialLinks } from "@/lib/social";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,6 +28,7 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Abu Dhabi", addressCountry: "AE" },
   height: "177 cm",
   telephone: "+971521581882",
+  sameAs: socialLinks.filter((s) => s.id !== "whatsapp").map((s) => s.url),
 };
 
 export default function Home() {
@@ -41,6 +44,7 @@ export default function Home() {
       <ScrollProgress />
       <Nav />
       <Cursor />
+      <FloatingWhatsApp />
       <div className="grain" aria-hidden />
       <main>
         <Hero />

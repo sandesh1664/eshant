@@ -6,6 +6,7 @@ import { useRef } from "react";
 
 import { useIntro } from "@/components/providers/Intro";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { SocialIcons } from "@/components/ui/Social";
 import { site } from "@/lib/content";
 import { photos } from "@/lib/images";
 
@@ -112,7 +113,7 @@ export function Hero() {
           className="hidden object-contain object-bottom lg:block"
         />
         {/* ground fade */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-ink from-25% via-ink/75 to-transparent lg:h-[28%] lg:from-0%" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[64%] bg-gradient-to-t from-ink from-30% via-ink/80 to-transparent lg:h-[28%] lg:from-0%" />
       </motion.div>
 
       {/* KC — in front of the figure */}
@@ -140,7 +141,7 @@ export function Hero() {
 
       {/* cover lines */}
       <motion.div
-        className="shell absolute inset-x-0 bottom-[11svh] z-30 lg:bottom-[12vh] lg:right-auto lg:w-[42vw]"
+        className="shell absolute inset-x-0 bottom-[calc(9svh+env(safe-area-inset-bottom))] z-30 lg:bottom-[11vh] lg:right-auto lg:w-[42vw]"
         style={{ opacity: fade }}
       >
         <motion.p
@@ -160,7 +161,7 @@ export function Hero() {
           The many disciplines of one man.
         </motion.p>
         <motion.ul
-          className="meta mt-5 hidden max-w-[44ch] flex-wrap gap-x-3 gap-y-1 text-ash sm:flex"
+          className="meta mt-5 hidden max-w-[44ch] flex-wrap gap-x-3 gap-y-1 text-ash sm:flex [@media(max-height:820px)]:!hidden"
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : {}}
           transition={{ duration: 1, delay: 1.35 }}
@@ -172,6 +173,22 @@ export function Hero() {
             </li>
           ))}
         </motion.ul>
+        <motion.div
+          className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-7"
+          initial={{ opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: EASE, delay: 1.45 }}
+        >
+          <SocialIcons variant="hero" label="Arun KC on social media" />
+          <button
+            type="button"
+            onClick={() => scrollTo("#connect")}
+            className="meta group hidden min-h-11 items-center gap-3 text-bone sm:inline-flex"
+          >
+            <span className="h-px w-6 bg-champagne transition-all duration-500 group-hover:w-10" aria-hidden />
+            <span className="link-underline">Connect with me</span>
+          </button>
+        </motion.div>
       </motion.div>
 
       {/* footer line */}
@@ -191,7 +208,7 @@ export function Hero() {
           </span>
           <span className="link-underline">Scroll to enter</span>
         </button>
-        <p className="meta hidden text-ash sm:block md:mr-16">No. 01 — 2026</p>
+        <p className="meta hidden text-ash md:mr-28 md:block">No. 01 — 2026</p>
       </motion.div>
     </section>
   );

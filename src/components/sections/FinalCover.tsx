@@ -6,6 +6,8 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { SocialIcons } from "@/components/ui/Social";
+import { Connect } from "./Connect";
 import { bookingActions, site, whatsapp, whatsappLink } from "@/lib/content";
 import { photos } from "@/lib/images";
 
@@ -101,6 +103,8 @@ export function FinalCover() {
           ))}
         </ul>
 
+        <Connect />
+
         <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t hairline pt-8 md:flex-row md:items-end">
           <div>
             <p className="meta text-ash">Direct — WhatsApp</p>
@@ -124,9 +128,18 @@ export function FinalCover() {
         </div>
       </div>
 
-      <footer className="shell relative z-30 flex flex-col gap-2 border-t hairline py-6 text-ash sm:flex-row sm:justify-between md:pr-24">
-        <p className="meta">© {new Date().getFullYear()} Arun KC — All rights reserved</p>
-        <p className="meta">Issue 01 · Luxury Editorial × Cinema × Fashion × Performance × Human</p>
+      <footer className="shell relative z-30 border-t hairline pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-6 text-ash md:pb-8 md:pr-28">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <p className="meta">© {new Date().getFullYear()} Arun KC — All rights reserved</p>
+            <p className="meta hidden 2xl:block">Luxury Editorial × Cinema × Fashion × Performance × Human</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <p className="meta hidden sm:block">Follow</p>
+            <span aria-hidden className="hidden h-px w-8 bg-current opacity-30 sm:block" />
+            <SocialIcons variant="footer" className="-ml-3 !flex-nowrap sm:ml-0" label="Arun KC social profiles" />
+          </div>
+        </div>
       </footer>
     </section>
   );

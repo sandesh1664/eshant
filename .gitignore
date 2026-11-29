@@ -6,6 +6,4 @@ build
 next-env.d.ts
 .env*
 .DS_Store
-# raw / unprocessed client uploads (processed assets live in src/assets/images)
-assets-src
 .arena
